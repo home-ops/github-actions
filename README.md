@@ -45,6 +45,8 @@ jobs:
   They never appear in shell env or command text.
 - Registry credentials live in a temporary `DOCKER_CONFIG` (mode 700), mounted
   read-only into Trivy, and removed in an always-run step.
+- The comment starts with a one-line verdict: no CVE change, or how many findings
+  were fixed and introduced across all images.
 - One comment, identified by the `<!-- dhi-cve-delta -->` marker, is created or
   replaced on each run, including after a scan failure (it then reports that no
   comparison is available).
