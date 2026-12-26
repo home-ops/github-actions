@@ -47,6 +47,19 @@ jobs:
   read-only into Trivy, and removed in an always-run step.
 - The comment starts with a one-line verdict: no CVE change, or how many findings
   were fixed and introduced across all images.
+- CVEs are counted once each. A CVE that is in both images, but in a renamed
+  package, counts as neither fixed nor introduced.
+- The pull request gets labels, which are updated on each run:
+
+  | Result | Labels |
+  | --- | --- |
+  | Fixes CVEs | `security`, plus `security/critical`, `/high`, `/medium` or `/low` for the worst one |
+  | Adds CVEs | `cve-introduced` |
+  | Neither | `no-cve-change` |
+  | Scan failed | none |
+
+  If a label can't be added, the run shows a warning. Create it once in that
+  repository: `gh label create no-cve-change -R <owner>/<repo>`.
 - One comment, identified by the `<!-- dhi-cve-delta -->` marker, is created or
   replaced on each run, including after a scan failure (it then reports that no
   comparison is available).
